@@ -24,6 +24,7 @@ seção 7.6.3 e sintetizado para a FPGA IceSugar Nano (iCE40LP1K-CM36).
 | `top_fpga.v` | Topo da FPGA: divisor de clock, reset, LED e saídas de depuração |
 | `top_fpga_tb.v` | Testbench da versão FPGA (simula o que vai para a placa) |
 | `top_fpga.pcf` | Pinagem da IceSugar Nano |
+| `Makefile` | Atalhos para simular, sintetizar e gravar na placa |
 
 ## Ferramentas (Linux)
 
@@ -34,7 +35,7 @@ seção 7.6.3 e sintetizado para a FPGA IceSugar Nano (iCE40LP1K-CM36).
 No Ubuntu/Debian:
 
 ```bash
-sudo apt install iverilog gtkwave yosys nextpnr-ice40 fpga-icestorm
+sudo apt install make iverilog gtkwave yosys nextpnr-ice40 fpga-icestorm
 ```
 
 Outra opção é o [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build),
@@ -44,9 +45,36 @@ que traz todas as ferramentas acima num só pacote.
 > incluem entre si com `` `include `` e a memória de instruções lê
 > `memfile.dat` pelo caminho relativo.
 
+## Uso rápido (Makefile)
+
+| Comando | O que faz |
+|---|---|
+| `make sim` (ou só `make`) | Simula o processador com o testbench do livro |
+| `make wave` | Roda `make sim` e abre as formas de onda no GTKWave |
+| `make sim_fpga` | Simula a versão que vai para a FPGA |
+| `make build` | Síntese, posicionamento/roteamento e geração de `top_fpga.bin` |
+| `make prog` | Gera o bitstream (se preciso) e copia para o drive `iCELink` |
+| `make prog_flash` | O mesmo que `make prog` (nome usado no Laboratório 01) |
+| `make clean` | Apaga os arquivos gerados |
+
+Se as ferramentas tiverem outros nomes, troque-as na linha de comando. Por
+exemplo:
+
+```bash
+make build YOSYS=yowasp-yosys NEXTPNR=yowasp-nextpnr-ice40 ICEPACK=yowasp-icepack
+```
+
+As seções abaixo detalham cada etapa e mostram também os comandos manuais,
+para quem não quiser usar o `make`.
+
 ## 1. Simulação com o testbench do livro
 
-Compile apenas o testbench, porque ele já inclui os outros arquivos:
+```bash
+make sim
+```
+
+Ou manualmente (compile apenas o testbench, porque ele já inclui os outros
+arquivos):
 
 ```bash
 iverilog -I . -o testbench.vvp testbench.v
@@ -78,7 +106,7 @@ Além da verificação do livro (escrever 7 no endereço 84), o testbench confer
 Para ver as formas de onda:
 
 ```bash
-gtkwave mips.vcd
+make wave          # ou, depois de simular: gtkwave mips.vcd
 ```
 
 ## 2. Simulação da versão para FPGA (opcional)
@@ -86,6 +114,12 @@ gtkwave mips.vcd
 Simula exatamente o que vai para a placa: memórias em RAM de bloco com leitura
 registrada, divisor de clock e power-on reset. O divisor é reduzido para a
 simulação ser rápida.
+
+```bash
+make sim_fpga
+```
+
+Ou manualmente:
 
 ```bash
 iverilog -I . -o top_fpga_tb.vvp top_fpga_tb.v
@@ -97,6 +131,12 @@ registradores e do LED, e a linha `FPGA simulation succeeded`. As formas de
 onda ficam em `top_fpga.vcd`.
 
 ## 3. Síntese para a IceSugar Nano
+
+```bash
+make build
+```
+
+Os relatórios ficam em `yosys.log` e `nextpnr.log`. Ou manualmente:
 
 ```bash
 # Síntese lógica
@@ -124,8 +164,14 @@ funciona como uma leitura combinacional. Detalhes nos comentários de `regfile.v
 ## 4. Gravação na placa
 
 Ligue a IceSugar Nano na USB. O iCELink aparece como um pendrive chamado
-`iCELink`. Para gravar, copie o bitstream para ele, pelo gerenciador de arquivos
-ou pelo terminal:
+`iCELink`. Com o drive montado, grave com:
+
+```bash
+make prog
+```
+
+Ou copie o bitstream para ele manualmente, pelo gerenciador de arquivos ou pelo
+terminal:
 
 ```bash
 cp top_fpga.bin /media/$USER/iCELink/
