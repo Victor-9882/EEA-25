@@ -24,6 +24,8 @@ seção 7.6.3 e sintetizado para a FPGA IceSugar Nano (iCE40LP1K-CM36).
 | `top_fpga.v` | Topo da FPGA: divisor de clock, reset, LED e saídas de depuração |
 | `top_fpga_tb.v` | Testbench da versão FPGA (simula o que vai para a placa) |
 | `top_fpga.pcf` | Pinagem da IceSugar Nano |
+| `mips.gtkw` | Tela pronta do GTKWave para o testbench do livro |
+| `EXPLICACAO.md` | Guia do código: onde cada parte está no livro, sinais, testbench e GTKWave |
 
 ## Ferramentas (Linux)
 
@@ -75,11 +77,15 @@ Além da verificação do livro (escrever 7 no endereço 84), o testbench confer
 - os valores finais dos registradores e da memória;
 - um timeout de 2000 ns.
 
-Para ver as formas de onda:
+Para ver as formas de onda com os sinais já organizados (busca, decodificação,
+ULA, escrita, memória, próximo PC e registradores):
 
 ```bash
-gtkwave mips.vcd
+gtkwave mips.vcd mips.gtkw     # ou: make wave
 ```
+
+O roteiro para explicar cada instrução no GTKWave está na seção 9 do
+`EXPLICACAO.md`.
 
 ## 2. Simulação da versão para FPGA (opcional)
 

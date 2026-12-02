@@ -27,6 +27,21 @@ module testbench();
     top dut(.clk(clk), .reset(reset),
             .writedata(writedata), .dataadr(dataadr), .memwrite(memwrite));
 
+    // ------------------------------------- sinais extras para o GTKWave
+    // O Icarus nao grava arrays (banco de registradores, memoria) no VCD.
+    // Estes fios copiam as posicoes usadas pelo programa de teste para que
+    // aparecam na forma de onda (tela pronta em mips.gtkw). RAM[20] e o
+    // endereco 80 e RAM[21] o endereco 84. mnem e o nome da instrucao atual,
+    // para ver em ASCII no GTKWave.
+    wire [31:0]    r2    = dut.mips.dp.rf.g_async.u_rf.rf[2];
+    wire [31:0]    r3    = dut.mips.dp.rf.g_async.u_rf.rf[3];
+    wire [31:0]    r4    = dut.mips.dp.rf.g_async.u_rf.rf[4];
+    wire [31:0]    r5    = dut.mips.dp.rf.g_async.u_rf.rf[5];
+    wire [31:0]    r7    = dut.mips.dp.rf.g_async.u_rf.rf[7];
+    wire [31:0]    mem80 = dut.dmem.RAM[20];
+    wire [31:0]    mem84 = dut.dmem.RAM[21];
+    wire [8*4-1:0] mnem  = mnemonico(dut.instr);
+
     // --------------------------------------------------- inicializa o teste
     initial begin
         $dumpfile("mips.vcd");

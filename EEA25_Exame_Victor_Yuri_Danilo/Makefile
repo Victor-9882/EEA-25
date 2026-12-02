@@ -2,7 +2,7 @@
 # EEA-25 - Projeto Verilog (Exame) | MIPS ciclo unico na IceSugar Nano
 #
 #   make sim        -> testbench do livro (secao 7.6.3) no Icarus Verilog
-#   make wave       -> abre as formas de onda da simulacao no GTKWave
+#   make wave       -> abre as formas de onda no GTKWave com a tela pronta (mips.gtkw)
 #   make sim_fpga   -> simula a versao que vai para a FPGA (top_fpga.v)
 #   make build      -> sintese (yosys) + place & route (nextpnr) + icepack
 #   make prog       -> copia o .bin para o disco USB "iCELink" da placa
@@ -38,7 +38,7 @@ sim: $(SRCS) testbench.v
 	$(VVP) -n testbench_sim
 
 wave: sim
-	$(GTKWAVE) mips.vcd &
+	$(GTKWAVE) mips.vcd mips.gtkw &
 
 sim_fpga: $(SRCS) top_fpga_tb.v
 	$(IVERILOG) -o top_fpga_sim top_fpga_tb.v
