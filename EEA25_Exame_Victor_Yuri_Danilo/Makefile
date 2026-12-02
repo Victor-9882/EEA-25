@@ -6,6 +6,7 @@
 #   make sim_fpga   -> simula a versao que vai para a FPGA (top_fpga.v)
 #   make build      -> sintese (yosys) + place & route (nextpnr) + icepack
 #   make prog       -> copia o .bin para o disco USB "iCELink" da placa
+#   make prog_flash -> o mesmo que "make prog" (nome usado no Laboratorio 01)
 #   make clean      -> apaga os arquivos gerados
 #
 # As ferramentas podem ser trocadas na linha de comando, por exemplo:
@@ -27,7 +28,7 @@ SRCS     = alu.v componentes.v controller.v datapath.v regfile.v mips.v \
 # Ponto de montagem do disco virtual iCELink (programacao por arrastar e soltar)
 ICELINK_DIR = $(shell df 2>/dev/null | grep iCELink | awk '{print $$6}')
 
-.PHONY: all sim wave sim_fpga build prog clean
+.PHONY: all sim wave sim_fpga build prog prog_flash clean
 
 all: sim
 
@@ -61,6 +62,9 @@ prog: $(TOP).bin
 	else \
 	    echo "iCELink nao encontrado: conecte a placa e monte o disco USB"; exit 1; \
 	fi
+
+# Mesmo nome de alvo do Makefile do Laboratorio 01 (wuxx/icesugar-nano)
+prog_flash: prog
 
 clean:
 	rm -f testbench_sim top_fpga_sim *.vcd *.json *.asc *.bin yosys.log nextpnr.log

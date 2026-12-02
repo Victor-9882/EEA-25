@@ -7,15 +7,6 @@
 // O programa de teste (Figura 7.60, arquivo memfile.dat) usa todas as
 // instrucoes suportadas (add, sub, and, or, slt, lw, sw, beq tomado e nao
 // tomado, addi e j). Se tudo funcionar, ele escreve o valor 7 no endereco 84.
-//
-// Adaptacoes em relacao ao livro:
-//   - logic -> reg/wire; conexoes por nome;
-//   - $finish no lugar de $stop (o $stop deixa o vvp no prompt interativo);
-//   - geracao de VCD para o GTKWave;
-//   - trace ciclo a ciclo (PC, instrucao, escritas em registrador/memoria);
-//   - verificacoes extras: sequencia esperada de PCs (confirma que os beq e o
-//     j foram tomados/nao tomados corretamente), valores finais dos
-//     registradores e timeout.
 // =============================================================================
 
 `timescale 1ns/1ps
